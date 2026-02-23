@@ -1,45 +1,76 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   get_next_line.c                                    :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/02/05 14:17:19 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/05 17:15:58 by ttezcan          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include "get_next_line.h"
 
-#include <fcntl.h>
-#include <stdlib.h>
-#include <unistd.h>
+static char	*ft_read_to_result(int fd, char *result)
+{
+	char	*buff;
+	int		rd_bytes;
+	char	*temp;
 
-char	**ft_split(char const *s, char c);
+	buff = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buff)
+		return (NULL);
+	rd_bytes = 1;
+	while (!ft_strchr(result, '\n') && rd_bytes != 0)
+	{
+		rd_bytes = read(fd, buff, BUFFER_SIZE);
+		if (rd_bytes == -1)
+		{
+			free(buff);
+			free(result);
+			return (NULL);
+		}
+		buff[rd_bytes] = '\0';
+		temp = ft_strjoin(result, buff);
+		free(result);
+		result = temp;
+	}
+	free(buff);
+	return (result);
+}
+
+static char	*ft_extract_and_trim(char **result)
+{
+	char	*line;
+	char	*remainder;
+	int		i;
+
+	i = 0;
+	if (!*result || !**result)
+		return (NULL);
+	while ((*result)[i] && (*result)[i] != '\n')
+		i++;
+	if ((*result)[i] == '\n')
+	{
+		line = ft_substr(*result, 0, i + 1);
+		remainder = ft_strdup(*result + i + 1);
+	}
+	else
+	{
+		line = ft_strdup(*result);
+		remainder = NULL;
+	}
+	free(*result);
+	*result = remainder;
+	return (line);
+}
 
 char	*get_next_line(int fd)
 {
-	int	r;
+	static char	*result;
+	char		*line;
 
-	if (!fd)
+	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-}
-
-void	func(void)
-{
-	static int	x = 0;
-
-	x++;
-}
-
-int	main(void)
-{
-	int fd = open("text.txt", O_RDWR | O_CREAT | O_TRUNC, 0644);
-
-	char *s = "merhaba \0 merhaba \0 dunya";
-	int i = 0;
-	while (i < 3)
+	if (!result)
+		result = ft_strdup("");
+	result = read_to_result(fd, result);
+	if (!result)
+		return (NULL);
+	line = extract_and_trim(&result);
+	if (!line && result)
 	{
-		printf("%s", ft_split(s, '\0')[i]);
-		i++;
+		free(result);
+		result = NULL;
 	}
+	return (line);
 }
