@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 01:48:40 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/04/24 01:48:41 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/04/27 21:06:07 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,10 +75,10 @@ char	*get_next_line(int fd)
 		return (NULL);
 	if (!result)
 		result = ft_strdup("");
-	result = read_to_result(fd, result);
+	result = ft_read_to_result(fd, result);
 	if (!result)
 		return (NULL);
-	line = extract_and_trim(&result);
+	line = ft_extract_and_trim(&result);
 	if (!line && result)
 	{
 		free(result);
