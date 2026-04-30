@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 01:48:25 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/04/24 01:49:01 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/04/30 17:51:00 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ char	*ft_strchr(const char *s, int c)
 	}
 	if (ptr[i] == (char)c)
 		return (&ptr[i]);
-	return (0);
+	return (NULL);
 }
 
 char	*ft_strdup(const char *s)
@@ -68,14 +68,14 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	size_t	i;
 
 	if (!s)
-		return (0);
+		return (NULL);
 	if (start >= ft_strlen(s))
 		return (ft_strdup(""));
 	if (start + len > ft_strlen(s))
 		len = (ft_strlen(s) - start);
 	ptr = malloc(len + 1);
 	if (!ptr)
-		return (0);
+		return (NULL);
 	i = 0;
 	while (i < len)
 	{
@@ -94,11 +94,11 @@ char	*ft_strjoin(char const *s1, char const *s2)
 
 	i = 0;
 	j = 0;
+	if (s1 == NULL || s2 == NULL)
+		return (NULL);
 	join = malloc((ft_strlen(s1) + ft_strlen(s2)) + 1);
 	if (!join)
-		return (0);
-	if (s1 == NULL || s2 == NULL)
-		return (0);
+		return (NULL);
 	while (s1[i] != '\0')
 	{
 		join[i] = s1[i];

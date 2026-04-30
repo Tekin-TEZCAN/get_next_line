@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 01:48:40 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/04/30 15:21:34 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/04/30 17:47:41 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,11 @@ static char	*ft_extract_and_trim(char **result)
 
 	i = 0;
 	if (!*result || !**result)
+	{
+		free(*result);
+		*result = NULL;
 		return (NULL);
+	}
 	while ((*result)[i] && (*result)[i] != '\n')
 		i++;
 	if ((*result)[i] == '\n')
