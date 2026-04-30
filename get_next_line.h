@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/24 01:48:31 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/04/24 01:48:37 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/04/30 15:16:49 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-# define BUFFER_SIZE 50
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 50
+# endif
 
 char	*ft_strchr(const char *s, int c);
 char	*ft_strdup(const char *s);
